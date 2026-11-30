@@ -9,7 +9,7 @@ class NewsfeedCard extends StatelessWidget {
   final String postContent;
   final String date;
   final int? numOfLikes;
-  final bool? hasImage;
+  final String? imageSource;
 
   const NewsfeedCard({
     super.key,
@@ -17,7 +17,7 @@ class NewsfeedCard extends StatelessWidget {
     required this.postContent,
     required this.date,
     this.numOfLikes,
-    this.hasImage,
+    this.imageSource,
   });
 
   Widget _buildAvatar({
@@ -65,6 +65,7 @@ class NewsfeedCard extends StatelessWidget {
     final screenUtilWidth = ScreenUtil().setWidth(10);
     final screenUtilFontUserNameSize = ScreenUtil().setSp(15);
     final screenUtilIconSize = ScreenUtil().setSp(15);
+    final imageSource = this.imageSource;
 
     return Card(
       margin: EdgeInsets.all(screenUtilSp),
@@ -121,8 +122,8 @@ class NewsfeedCard extends StatelessWidget {
               color: Colors.black,
             ),
             SizedBox(height: ScreenUtil().setHeight(5)),
-            hasImage == true
-                ? PostImage(imageSource: 'assets/images/owl.jpg')
+            imageSource != null
+                ? PostImage(imageSource: imageSource)
                 : const SizedBox.shrink(),
             SizedBox(height: ScreenUtil().setHeight(6)),
             Row(
@@ -130,7 +131,7 @@ class NewsfeedCard extends StatelessWidget {
               children: [
                 _ActionButton(
                   icon: Icons.thumb_up,
-                  iconColor: fbPrimary,
+                  iconColor: fbAccent,
                   label: (numOfLikes ?? 0).toString(),
                   onPressed: () {},
                 ),

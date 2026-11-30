@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:azures_mobprog/constants.dart';
 import 'package:azures_mobprog/screens/newsfeed_screen.dart';
+import 'package:azures_mobprog/screens/notification_screen.dart';
 import 'package:azures_mobprog/widgets/custom_text.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -15,14 +16,17 @@ class _HomeScreenState extends State<HomeScreen> {
   int _selectedIndex = 0;
   final PageController _pageController = PageController();
 
+  static const _pageTitles = ['Metama', 'Notifications', 'Profile'];
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
+        backgroundColor: fbTextColorWhite,
         shadowColor: fbTextColorWhite,
         elevation: 2,
         title: CustomText(
-          text: 'Facebook',
+          text: _pageTitles[_selectedIndex],
           fontSize: ScreenUtil().setSp(25),
           color: fbPrimary,
           fontFamily: 'Klavika',
@@ -33,7 +37,8 @@ class _HomeScreenState extends State<HomeScreen> {
         controller: _pageController,
         children: const <Widget>[
           NewsfeedScreen(),
-          Center(child: Text('Notifications')),
+          NotificationScreen(),
+          Center(child: Text('Profile')),
         ],
         onPageChanged: (page) {
           setState(() {
@@ -51,7 +56,10 @@ class _HomeScreenState extends State<HomeScreen> {
             icon: Icon(Icons.notifications),
             label: 'Notifications',
           ),
+          BottomNavigationBarItem(icon: Icon(Icons.person), label: 'Profile'),
         ],
+        backgroundColor: fbTextColorWhite,
+        unselectedItemColor: fbSecondary,
         selectedItemColor: fbPrimary,
         currentIndex: _selectedIndex,
       ),
@@ -63,5 +71,11 @@ class _HomeScreenState extends State<HomeScreen> {
       _selectedIndex = value;
     });
     _pageController.jumpToPage(value);
+  }
+
+  @override
+  void dispose() {
+    _pageController.dispose();
+    super.dispose();
   }
 }
