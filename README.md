@@ -38,9 +38,6 @@ vary independently.
   swipes between pages.
 - Renamed the app to Metama in the Flutter, Android, and web app metadata.
 - Applied the six-color palette from `lib/constants.dart`.
-- Added a profile screen with Virgo as the profile image and aster as the banner.
-- Changed the profile identity to Rachel Azures.
-- Replaced the Photos tab placeholder tiles with a two-column `GridView.count`.
 
 ### Challenges and solutions
 

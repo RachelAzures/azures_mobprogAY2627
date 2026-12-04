@@ -3,7 +3,6 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:azures_mobprog/constants.dart';
 import 'package:azures_mobprog/screens/newsfeed_screen.dart';
 import 'package:azures_mobprog/screens/notification_screen.dart';
-import 'package:azures_mobprog/screens/profile_screen.dart';
 import 'package:azures_mobprog/widgets/custom_text.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -39,7 +38,7 @@ class _HomeScreenState extends State<HomeScreen> {
         children: const <Widget>[
           NewsfeedScreen(),
           NotificationScreen(),
-          ProfileScreen(),
+          Center(child: Text('Profile')),
         ],
         onPageChanged: (page) {
           setState(() {

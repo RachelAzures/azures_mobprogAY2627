@@ -5,5 +5,3 @@ analyzer:
     - build/**
     - android/**
     - web/**
-  errors:
-    deprecated_member_use: ignore
