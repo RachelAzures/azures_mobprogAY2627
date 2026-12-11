@@ -8,11 +8,13 @@ class NotificationWidget extends StatelessWidget {
     required this.name,
     required this.post,
     required this.description,
+    this.avatarImage,
   });
 
   final String name;
   final String post;
   final String description;
+  final String? avatarImage;
 
   @override
   Widget build(BuildContext context) {
@@ -20,7 +22,21 @@ class NotificationWidget extends StatelessWidget {
       padding: EdgeInsets.all(ScreenUtil().setSp(15)),
       child: Row(
         children: [
-          Icon(Icons.person),
+          if (avatarImage == null)
+            CircleAvatar(
+              radius: ScreenUtil().setSp(18),
+              backgroundColor: Colors.grey.shade300,
+              child: Icon(
+                Icons.person,
+                size: ScreenUtil().setSp(18),
+                color: Colors.grey.shade700,
+              ),
+            )
+          else
+            CircleAvatar(
+              radius: ScreenUtil().setSp(18),
+              backgroundImage: AssetImage(avatarImage!),
+            ),
           SizedBox(width: ScreenUtil().setSp(10)),
           Column(
             crossAxisAlignment: CrossAxisAlignment.start,

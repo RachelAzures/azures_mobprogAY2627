@@ -26,8 +26,9 @@ class PostImage extends StatelessWidget {
       );
     }
 
-    return ClipRRect(
-      borderRadius: BorderRadius.circular(ScreenUtil().setSp(6)),
+    return SizedBox(
+      width: double.infinity,
+      height: resolvedHeight,
       child: isNetwork
           ? Image.network(
               imageSource,

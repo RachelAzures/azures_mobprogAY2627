@@ -30,6 +30,12 @@ vary independently.
 
 ### Enhancements completed
 
+- Made newsfeed cards clickable and opened each post in a reusable detail
+  screen showing the author, date, image, content, and action buttons.
+- Added image avatars to notification entries and retained the person icon as
+  a fallback for notifications without an assigned image.
+- Added interactive like buttons that increment or decrement the like count
+  and show a green outline and filled thumb when selected.
 - Added 10 dated feed posts with like counts and optional images.
 - Added 20 notifications.
 - Added Home, Notifications, and Profile navigation items.

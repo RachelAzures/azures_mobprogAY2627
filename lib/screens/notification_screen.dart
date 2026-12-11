@@ -97,10 +97,30 @@ class NotificationScreen extends StatelessWidget {
           name: notification.name,
           post: notification.post,
           description: notification.description,
+          avatarImage: _avatarFor(notification.name),
         );
       },
       separatorBuilder: (context, index) => const Divider(height: 1),
     );
+  }
+
+  String? _avatarFor(String name) {
+    switch (name) {
+      case 'Gehlee Dangca':
+        return 'assets/images/closer.png';
+      case 'Jamie Cruz':
+        return 'assets/images/food.png';
+      case 'Kyle Smith':
+        return 'assets/images/holiday.png';
+      case 'Taylor Kim':
+        return 'assets/images/sunshine.png';
+      case 'Ouro Kronii':
+        return 'assets/images/owl.jpg';
+      case 'Test':
+        return null;
+      default:
+        return 'assets/images/virgo.png';
+    }
   }
 }
 

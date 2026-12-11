@@ -54,62 +54,88 @@ class PostCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final imageSource = this.imageSource;
 
-    return Card(
-      margin: EdgeInsets.all(ScreenUtil().setSp(10)),
-      child: Padding(
-        padding: EdgeInsets.all(ScreenUtil().setSp(10)),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
+    return Container(
+      margin: EdgeInsets.only(bottom: ScreenUtil().setHeight(8)),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        border: Border(bottom: BorderSide(color: Colors.grey.shade300)),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Padding(
+            padding: EdgeInsets.symmetric(
+              horizontal: ScreenUtil().setWidth(16),
+              vertical: ScreenUtil().setHeight(12),
+            ),
+            child: Row(
               children: [
                 _buildAvatar(
-                  size: ScreenUtil().setSp(32),
-                  iconSize: ScreenUtil().setSp(18),
+                  size: ScreenUtil().setSp(42),
+                  iconSize: ScreenUtil().setSp(22),
                   imagePath: 'assets/images/virgo.png',
                 ),
                 SizedBox(width: ScreenUtil().setWidth(10)),
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    CustomText(
-                      text: userName,
-                      fontSize: ScreenUtil().setSp(15),
-                      color: Colors.black,
-                      fontWeight: FontWeight.bold,
-                    ),
-                    Row(
-                      children: [
-                        CustomText(
-                          text: date,
-                          fontSize: ScreenUtil().setSp(12),
-                          color: Colors.grey,
-                        ),
-                        SizedBox(width: ScreenUtil().setWidth(3)),
-                        Icon(
-                          Icons.public,
-                          color: Colors.grey,
-                          size: ScreenUtil().setSp(15),
-                        ),
-                      ],
-                    ),
-                  ],
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      CustomText(
+                        text: userName,
+                        fontSize: ScreenUtil().setSp(16),
+                        color: Colors.black,
+                        fontWeight: FontWeight.bold,
+                      ),
+                      SizedBox(height: ScreenUtil().setHeight(2)),
+                      Row(
+                        children: [
+                          CustomText(
+                            text: date,
+                            fontSize: ScreenUtil().setSp(13),
+                            color: Colors.grey,
+                          ),
+                          SizedBox(width: ScreenUtil().setWidth(4)),
+                          Icon(
+                            Icons.public,
+                            color: Colors.grey,
+                            size: ScreenUtil().setSp(15),
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
                 ),
-                const Spacer(),
-                const Icon(Icons.more_horiz),
+                Icon(
+                  Icons.more_horiz,
+                  color: Colors.grey,
+                  size: ScreenUtil().setSp(20),
+                ),
               ],
             ),
-            SizedBox(height: ScreenUtil().setHeight(5)),
-            CustomText(
+          ),
+          Padding(
+            padding: EdgeInsets.symmetric(
+              horizontal: ScreenUtil().setWidth(16),
+              vertical: ScreenUtil().setHeight(8),
+            ),
+            child: CustomText(
               text: postContent,
-              fontSize: ScreenUtil().setSp(12),
+              fontSize: ScreenUtil().setSp(14),
               color: Colors.black,
             ),
-            SizedBox(height: ScreenUtil().setHeight(5)),
-            if (imageSource != null) PostImage(imageSource: imageSource),
-            SizedBox(height: ScreenUtil().setHeight(6)),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          ),
+          if (imageSource != null)
+            PostImage(
+              imageSource: imageSource,
+              height: ScreenUtil().setHeight(330),
+            ),
+          Container(
+            height: ScreenUtil().setHeight(48),
+            decoration: BoxDecoration(
+              border: Border(bottom: BorderSide(color: Colors.grey.shade300)),
+            ),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
               children: [
                 _ActionButton(
                   Icons.thumb_up,
@@ -117,46 +143,11 @@ class PostCard extends StatelessWidget {
                   (numOfLikes ?? 0).toString(),
                 ),
                 _ActionButton(Icons.comment, fbDarkPrimary, 'Comment'),
-                _ActionButton(Icons.redo, fbDarkPrimary, 'Share'),
+                _ActionButton(Icons.share, fbDarkPrimary, 'Share'),
               ],
             ),
-            Row(
-              children: [
-                _buildAvatar(
-                  size: ScreenUtil().setSp(26),
-                  iconSize: ScreenUtil().setSp(15),
-                  imagePath: 'assets/images/virgo.png',
-                ),
-                SizedBox(width: ScreenUtil().setWidth(10)),
-                Expanded(
-                  child: Container(
-                    alignment: Alignment.centerLeft,
-                    height: ScreenUtil().setHeight(25),
-                    padding: EdgeInsets.only(left: ScreenUtil().setWidth(10)),
-                    decoration: BoxDecoration(
-                      color: Colors.grey[200],
-                      borderRadius: BorderRadius.circular(
-                        ScreenUtil().setSp(10),
-                      ),
-                    ),
-                    child: CustomText(
-                      text: 'Write a comment...',
-                      fontSize: ScreenUtil().setSp(11),
-                      color: Colors.grey,
-                    ),
-                  ),
-                ),
-              ],
-            ),
-            SizedBox(height: ScreenUtil().setHeight(10)),
-            CustomText(
-              text: 'View all comments',
-              fontSize: ScreenUtil().setSp(12),
-              fontWeight: FontWeight.bold,
-              color: Colors.black,
-            ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }

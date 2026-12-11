@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:azures_mobprog/widgets/post_card.dart';
+import 'package:azures_mobprog/widgets/custom_info.dart';
 
 class NewsfeedScreen extends StatelessWidget {
   const NewsfeedScreen({super.key});
@@ -78,12 +78,14 @@ class NewsfeedScreen extends StatelessWidget {
       itemCount: _posts.length,
       itemBuilder: (context, index) {
         final post = _posts[index];
-        return PostCard(
-          userName: post.userName,
-          postContent: post.postContent,
+        return CustomInfo(
+          name: post.userName,
+          post: post.postContent,
+          description: '',
           date: _formatDate(post.date),
           numOfLikes: post.numOfLikes,
-          imageSource: post.imageSource,
+          avatarImage: 'assets/images/virgo.png',
+          imageUrl: post.imageSource,
         );
       },
     );
